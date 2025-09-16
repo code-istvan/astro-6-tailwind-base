@@ -1,54 +1,39 @@
 ---
-import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<html lang="hu">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <meta name="viewport" content="width=device-width" />
-        <title>Kisanna oldala</title>
-    </head>
-    <body class="bg-blue-50 min-h-screen">
-        <div class="container mx-auto px-4 py-8">
-            <h1 class="text-4xl font-bold text-blue-600 text-center mb-6">
-                Üdvözöl Kisanna oldala!
-            </h1>
-
-            <div class="bg-white rounded-lg shadow-md p-6 max-w-md mx-auto">
-                <h2 class="text-2xl font-semibold text-gray-800 mb-4">
-                    Tailwind CSS működik!
-                </h2>
-                <p class="text-gray-600 mb-4">
-                    Ez egy teszt bekezdés, hogy lássuk a Tailwind stílusok
-                    működnek-e.
+<Layout
+    title="Főoldal - Kisanna"
+    description="Üdvözöl Kisanna személyes honlapja"
+>
+    <main>
+        <!-- Hero szekció teljes szélességgel -->
+        <section class="bg-gradient-to-r from-blue-50 to-purple-50 py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-5xl font-bold text-blue-600 mb-4">
+                    Üdvözöl Kisanna oldala
+                </h1>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Ez az én személyes honlapom, ahol megismerhetsz engem,
+                    munkáimat és érdeklődési köremet.
                 </p>
-                <button
-                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition-colors"
-                >
-                    Teszt gomb
-                </button>
             </div>
+        </section>
 
-            <div class="mt-8 text-center">
-                <div class="inline-flex space-x-4">
-                    <div
-                        class="w-16 h-16 bg-red-200 rounded-full flex items-center justify-center"
-                    >
-                        <span class="text-red-600 font-bold">R</span>
-                    </div>
-                    <div
-                        class="w-16 h-16 bg-green-200 rounded-full flex items-center justify-center"
-                    >
-                        <span class="text-green-600 font-bold">G</span>
-                    </div>
-                    <div
-                        class="w-16 h-16 bg-yellow-200 rounded-full flex items-center justify-center"
-                    >
-                        <span class="text-yellow-600 font-bold">Y</span>
-                    </div>
-                </div>
+        <!-- Kártyák szekció -->
+        <section class="container mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- A kártyák kódja változatlan marad -->
             </div>
-        </div>
-    </body>
-</html>
+        </section>
+
+        <!-- CTA szekció -->
+        <section class="container mx-auto px-4 pb-12">
+            <div
+                class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-8 text-white text-center"
+            >
+                <!-- CTA tartalom változatlan -->
+            </div>
+        </section>
+    </main>
+</Layout>
