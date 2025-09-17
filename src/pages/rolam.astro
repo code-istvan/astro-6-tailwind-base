@@ -8,7 +8,7 @@ import Layout from "../layouts/Layout.astro";
 >
     <!-- Hero section -->
     <section class="bg-gradient-to-r from-purple-50 to-pink-50 py-16">
-        <div class="container mx-auto px-4">
+        <div class="px-4 max-w-5xl mx-auto">
             <div class="max-w-4xl mx-auto text-center">
                 <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
                     Szia, Kisanna vagyok!
@@ -22,7 +22,7 @@ import Layout from "../layouts/Layout.astro";
 
     <!-- About content -->
     <section class="py-16">
-        <div class="container mx-auto px-4">
+        <div class="px-4 max-w-5xl mx-auto">
             <div class="max-w-4xl mx-auto">
                 <!-- Main story -->
                 <div class="prose prose-lg mx-auto mb-12">
@@ -57,7 +57,9 @@ import Layout from "../layouts/Layout.astro";
                     >
                         Amit szeretek
                     </h2>
-                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+                    >
                         <div
                             class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow"
                         >
@@ -186,7 +188,7 @@ import Layout from "../layouts/Layout.astro";
                             velem a kapcsolatot!
                         </p>
                         <a
-                            href="/contact"
+                            href="/kapcsolat"
                             class="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg hover:bg-blue-50 transition-colors"
                         >
                             Kapcsolatfelvétel
