@@ -20,19 +20,95 @@ import Layout from "../layouts/Layout.astro";
             </div>
         </section>
 
-        <!-- Kártyák szekció -->
-        <section class="container mx-auto px-4 py-12">
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                <!-- A kártyák kódja változatlan marad -->
+        <!-- Kártyák szekció - ultra safe -->
+        <!-- Kártyák szekció - responsive fix -->
+        <section class="py-12">
+            <div class="px-4 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div
+                        class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+                    >
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto"
+                            >
+                                <span class="text-blue-600 text-2xl">👋</span>
+                            </div>
+                            <h2
+                                class="text-xl font-semibold text-gray-800 mb-2"
+                            >
+                                Rólam
+                            </h2>
+                            <p class="text-gray-600 text-sm">
+                                Ismerd meg a történetemet és azt, ami igazán
+                                fontos számomra.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+                    >
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 mx-auto"
+                            >
+                                <span class="text-green-600 text-2xl">✨</span>
+                            </div>
+                            <h2
+                                class="text-xl font-semibold text-gray-800 mb-2"
+                            >
+                                Érdeklődés
+                            </h2>
+                            <p class="text-gray-600 text-sm">
+                                Felfedezd, hogy mik a hobbijiaim és mire
+                                fordítom szabadidőmet.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+                    >
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4 mx-auto"
+                            >
+                                <span class="text-purple-600 text-2xl">📬</span>
+                            </div>
+                            <h2
+                                class="text-xl font-semibold text-gray-800 mb-2"
+                            >
+                                Kapcsolat
+                            </h2>
+                            <p class="text-gray-600 text-sm">
+                                Vedd fel velem a kapcsolatot, ha szeretnél
+                                beszélgetni.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- CTA szekció -->
-        <section class="container mx-auto px-4 pb-12">
-            <div
-                class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-8 text-white text-center"
-            >
-                <!-- CTA tartalom változatlan -->
+        <!-- Call to Action - teljes javítás -->
+        <section class="w-full py-12">
+            <div class="px-4 max-w-4xl mx-auto">
+                <div
+                    class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg p-6 text-white text-center"
+                >
+                    <h2 class="text-2xl font-bold mb-4">
+                        Készen állsz megismerni?
+                    </h2>
+                    <p class="text-blue-100 mb-6 text-sm">
+                        Böngészd végig az oldalt és tudj meg többet rólam!
+                    </p>
+                    <button
+                        class="bg-white text-blue-600 font-bold py-2 px-4 rounded-lg hover:bg-blue-50 transition-colors"
+                    >
+                        Kezdjük el
+                    </button>
+                </div>
             </div>
         </section>
     </main>
