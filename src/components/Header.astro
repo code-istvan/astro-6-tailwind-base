@@ -1,4 +1,5 @@
 ---
+import menuItems from "./navigation/menu.json";
 const currentPath = Astro.url.pathname;
 ---
 
@@ -17,26 +18,16 @@ const currentPath = Astro.url.pathname;
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex space-x-6">
-                <a
-                    href="/"
-                    class={`nav-link ${currentPath === "/" ? "active" : ""}`}
-                    >Főoldal</a
-                >
-                <a
-                    href="/rolam"
-                    class={`nav-link ${currentPath === "/rolam" ? "active" : ""}`}
-                    >Rólam</a
-                >
-                <a
-                    href="/galeria"
-                    class={`nav-link ${currentPath === "/galeria" ? "active" : ""}`}
-                    >Galéria</a
-                >
-                <a
-                    href="/kapcsolat"
-                    class={`nav-link ${currentPath === "/kapcsolat" ? "active" : ""}`}
-                    >Kapcsolat</a
-                >
+                {
+                    menuItems.map((item) => (
+                        <a
+                            href={item.href}
+                            class={`nav-link ${currentPath === item.href ? "active" : ""}`}
+                        >
+                            {item.label}
+                        </a>
+                    ))
+                }
             </nav>
 
             <!-- Mobile Menu Button - egyszerűsített -->
@@ -62,26 +53,16 @@ const currentPath = Astro.url.pathname;
             class="md:hidden hidden border-t border-gray-200 py-2"
         >
             <div class="flex flex-col">
-                <a
-                    href="/"
-                    class={`mobile-nav-link ${currentPath === "/" ? "active" : ""}`}
-                    >Főoldal</a
-                >
-                <a
-                    href="/rolam"
-                    class={`mobile-nav-link ${currentPath === "/rolam" ? "active" : ""}`}
-                    >Rólam</a
-                >
-                <a
-                    href="/galeria"
-                    class={`mobile-nav-link ${currentPath === "/galeria" ? "active" : ""}`}
-                    >Galéria</a
-                >
-                <a
-                    href="/kapcsolat"
-                    class={`mobile-nav-link ${currentPath === "/kapcsolat" ? "active" : ""}`}
-                    >Kapcsolat</a
-                >
+                {
+                    menuItems.map((item) => (
+                        <a
+                            href={item.href}
+                            class={`mobile-nav-link ${currentPath === item.href ? "active" : ""}`}
+                        >
+                            {item.label}
+                        </a>
+                    ))
+                }
             </div>
         </nav>
     </div>

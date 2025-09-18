@@ -1,0 +1,7 @@
+[
+    { "href": "/", "label": "Főoldal" },
+    { "href": "/rolam", "label": "Rólam" },
+    { "href": "/konzultáciok", "label": "Konzultációk" },
+    { "href": "/bejelentkezes", "label": "Bejelentkezés" },
+    { "href": "/kapcsolat", "label": "Kapcsolat" }
+]
