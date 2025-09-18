@@ -77,36 +77,56 @@ const currentPath = Astro.url.pathname;
         background-color: rgb(239 246 255); /* bg-blue-50 */
     }
 </style>
-
 <script>
     const hamburgerBtn = document.getElementById("mobile-menu-button");
-    const mobileMenu = document.getElementById("mobile-menu");
+    const offcanvasBackdrop = document.getElementById("offcanvas-backdrop");
+    const offcanvasPanel = document.getElementById("offcanvas-panel");
+    const offcanvasClose = document.getElementById("offcanvas-close");
+    const offcanvasLinks = document.querySelectorAll(".offcanvas-nav-link");
 
-    if (hamburgerBtn && mobileMenu) {
+    if (hamburgerBtn && offcanvasBackdrop && offcanvasPanel) {
+        function openOffcanvas() {
+            hamburgerBtn?.classList.add("active");
+            hamburgerBtn?.setAttribute("aria-expanded", "true");
+            offcanvasBackdrop?.classList.remove("opacity-0", "invisible");
+            offcanvasBackdrop?.classList.add("opacity-100", "visible");
+            offcanvasPanel?.classList.remove("-translate-y-full");
+            offcanvasPanel?.classList.add("translate-y-0");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeOffcanvas() {
+            hamburgerBtn?.classList.remove("active");
+            hamburgerBtn?.setAttribute("aria-expanded", "false");
+            offcanvasBackdrop?.classList.remove("opacity-100", "visible");
+            offcanvasBackdrop?.classList.add("opacity-0", "invisible");
+            offcanvasPanel?.classList.remove("translate-y-0");
+            offcanvasPanel?.classList.add("-translate-y-full");
+            document.body.style.overflow = "";
+        }
+
         hamburgerBtn.addEventListener("click", () => {
-            const isHidden = mobileMenu.classList.contains("hidden");
-
-            if (isHidden) {
-                // Megnyitás: X alakra
-                hamburgerBtn.classList.add("active");
-                mobileMenu.classList.remove("hidden");
-                hamburgerBtn.setAttribute("aria-expanded", "true");
+            const isOpen = offcanvasPanel?.classList.contains("translate-y-0");
+            if (isOpen) {
+                closeOffcanvas();
             } else {
-                // Bezárás: 3 vonalra
-                hamburgerBtn.classList.remove("active");
-                mobileMenu.classList.add("hidden");
-                hamburgerBtn.setAttribute("aria-expanded", "false");
+                openOffcanvas();
             }
         });
 
-        // Link kattintásra bezárás
-        const mobileLinks = document.querySelectorAll(".mobile-nav-link");
-        mobileLinks.forEach((link) => {
-            link.addEventListener("click", () => {
-                hamburgerBtn.classList.remove("active");
-                mobileMenu.classList.add("hidden");
-                hamburgerBtn.setAttribute("aria-expanded", "false");
-            });
+        offcanvasBackdrop?.addEventListener("click", closeOffcanvas);
+        offcanvasClose?.addEventListener("click", closeOffcanvas);
+
+        offcanvasLinks?.forEach((link) => {
+            link.addEventListener("click", closeOffcanvas);
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                const isOpen =
+                    offcanvasPanel?.classList.contains("translate-y-0");
+                if (isOpen) closeOffcanvas();
+            }
         });
     }
 </script>
