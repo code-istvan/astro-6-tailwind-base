@@ -1,0 +1,56 @@
+---
+import DesktopNavigation from "../navigation/DesktopNavigation.astro";
+import MobileMenuButton from "../navigation/MobileMenuButton.astro";
+import OffcanvasMenu from "../navigation/ModalMenu.astro";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="flex justify-between items-center py-4 max-w-6xl mx-auto">
+        <!-- Logo -->
+        <a href="/" class="text-xl font-bold text-gray-800 hover:text-blue-600">
+            Kisanna
+        </a>
+
+        <!-- Desktop Navigation -->
+        <DesktopNavigation currentPath={currentPath} />
+
+        <!-- Mobile Hamburger -->
+        <MobileMenuButton />
+    </div>
+    <OffcanvasMenu currentPath={currentPath} />
+</header>
+
+<script is:inline>
+    const hamburgerBtn = document.getElementById("mobile-menu-button");
+    const modal = document.getElementById("mobile-menu-modal");
+    const links = document.querySelectorAll(".offcanvas-nav-link");
+
+    function openModal() {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        hamburgerBtn?.classList.add("active");
+        hamburgerBtn?.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        hamburgerBtn?.classList.remove("active");
+        hamburgerBtn?.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+    }
+
+    hamburgerBtn?.addEventListener("click", () => {
+        const isActive = hamburgerBtn.classList.contains("active");
+        if (isActive) closeModal();
+        else openModal();
+    });
+
+    links?.forEach((link) => link.addEventListener("click", closeModal));
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+    });
+</script>

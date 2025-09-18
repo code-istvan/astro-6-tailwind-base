@@ -1,0 +1,22 @@
+---
+import menuItems from "./menu.json";
+const { currentPath } = Astro.props;
+---
+
+<div
+    id="mobile-menu-modal"
+    class="fixed inset-0 bg-black bg-opacity-95 text-white hidden z-50 flex flex-col items-center justify-center transition-opacity duration-300"
+>
+    <nav class="flex flex-col space-y-8 text-3xl font-bold">
+        {
+            menuItems.map((item) => (
+                <a
+                    href={item.href}
+                    class={`offcanvas-nav-link ${currentPath === item.href ? "active" : ""}`}
+                >
+                    {item.label}
+                </a>
+            ))
+        }
+    </nav>
+</div>
