@@ -1,0 +1,85 @@
+---
+// MobileMenuButton.astro - Csak a hamburger gomb UI és CSS animációk
+---
+
+<button
+    id="mobile-menu-button"
+    class="hamburger-btn md:hidden relative w-10 h-10 flex items-center justify-center cursor-pointer"
+    aria-label="Toggle menu"
+    aria-expanded="false"
+>
+    <div class="hamburger-lines">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+    </div>
+</button>
+
+<style>
+    .hamburger-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+        outline: none;
+        z-index: 1000;
+    }
+
+    .hamburger-lines {
+        width: 20px;
+        height: 16px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .hamburger-line {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: #374151; /* gray-700 */
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        transform-origin: center;
+        position: absolute;
+    }
+
+    .hamburger-line:nth-child(1) {
+        top: 0;
+    }
+
+    .hamburger-line:nth-child(2) {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .hamburger-line:nth-child(3) {
+        top: 100%;
+        transform: translateY(-100%);
+    }
+
+    /* Hover állapot */
+    .hamburger-btn:hover .hamburger-line {
+        background-color: #2563eb; /* blue-600 */
+    }
+
+    /* Aktív (X) állapot */
+    .hamburger-btn.active .hamburger-line:nth-child(1) {
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    .hamburger-btn.active .hamburger-line:nth-child(2) {
+        opacity: 0;
+        transform: translateY(-50%) scale(0);
+    }
+
+    .hamburger-btn.active .hamburger-line:nth-child(3) {
+        top: 50%;
+        transform: translateY(-50%) rotate(-45deg);
+    }
+
+    /* Active hover állapot */
+    .hamburger-btn.active:hover .hamburger-line {
+        background-color: #dc2626; /* red-600 */
+    }
+</style>

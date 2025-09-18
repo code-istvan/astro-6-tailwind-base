@@ -1,0 +1,17 @@
+---
+import menuItems from "./menu.json";
+const { currentPath } = Astro.props;
+---
+
+<nav class="hidden md:flex space-x-6">
+    {
+        menuItems.map((item) => (
+            <a
+                href={item.href}
+                class={`nav-link ${currentPath === item.href ? "active" : ""}`}
+            >
+                {item.label}
+            </a>
+        ))
+    }
+</nav>

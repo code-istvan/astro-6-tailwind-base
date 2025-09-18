@@ -1,11 +1,14 @@
 ---
-import menuItems from "./navigation/menu.json";
+import DesktopNavigation from "./navigation/DesktopNavigation.astro";
+import MobileNavigation from "./navigation/MobileNavigation.astro";
+import MobileMenuButton from "./navigation/MobileMenuButton.astro";
+
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="bg-white shadow-md sticky top-0 z-50">
     <div class="w-full">
-        <div class="flex justify-between items-center py-4 max-w-full">
+        <div class="flex justify-between items-center py-4 max-w-6xl mx-auto">
             <!-- Logo/Brand -->
             <div class="flex items-center flex-shrink-0">
                 <a
@@ -17,54 +20,14 @@ const currentPath = Astro.url.pathname;
             </div>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex space-x-6">
-                {
-                    menuItems.map((item) => (
-                        <a
-                            href={item.href}
-                            class={`nav-link ${currentPath === item.href ? "active" : ""}`}
-                        >
-                            {item.label}
-                        </a>
-                    ))
-                }
-            </nav>
+            <DesktopNavigation currentPath={currentPath} />
 
-            <!-- Mobile Menu Button - egyszerűsített -->
-            <button id="mobile-menu-button" class="md:hidden p-1 flex-shrink-0">
-                <svg
-                    class="w-5 h-5 text-gray-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
+            <!-- Mobile Menu Button -->
+            <MobileMenuButton />
         </div>
 
-        <!-- Mobile Navigation Menu -->
-        <nav
-            id="mobile-menu"
-            class="md:hidden hidden border-t border-gray-200 py-2"
-        >
-            <div class="flex flex-col">
-                {
-                    menuItems.map((item) => (
-                        <a
-                            href={item.href}
-                            class={`mobile-nav-link ${currentPath === item.href ? "active" : ""}`}
-                        >
-                            {item.label}
-                        </a>
-                    ))
-                }
-            </div>
-        </nav>
+        <!-- Mobile Navigation -->
+        <MobileNavigation currentPath={currentPath} />
     </div>
 </header>
 
@@ -74,6 +37,7 @@ const currentPath = Astro.url.pathname;
         font-weight: 500;
         position: relative;
         transition: color 0.2s;
+        text-decoration: none;
     }
 
     .nav-link:hover {
@@ -100,6 +64,7 @@ const currentPath = Astro.url.pathname;
         color: rgb(75 85 99); /* text-gray-600 */
         border-radius: 6px;
         transition: all 0.2s;
+        text-decoration: none;
     }
 
     .mobile-nav-link:hover {
@@ -114,19 +79,34 @@ const currentPath = Astro.url.pathname;
 </style>
 
 <script>
-    // Mobile menu toggle functionality
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
+    const hamburgerBtn = document.getElementById("mobile-menu-button");
     const mobileMenu = document.getElementById("mobile-menu");
 
-    mobileMenuButton?.addEventListener("click", () => {
-        mobileMenu?.classList.toggle("hidden");
-    });
+    if (hamburgerBtn && mobileMenu) {
+        hamburgerBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
 
-    // Close mobile menu when clicking on a link
-    const mobileLinks = document.querySelectorAll(".mobile-nav-link");
-    mobileLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            mobileMenu?.classList.add("hidden");
+            if (isHidden) {
+                // Megnyitás: X alakra
+                hamburgerBtn.classList.add("active");
+                mobileMenu.classList.remove("hidden");
+                hamburgerBtn.setAttribute("aria-expanded", "true");
+            } else {
+                // Bezárás: 3 vonalra
+                hamburgerBtn.classList.remove("active");
+                mobileMenu.classList.add("hidden");
+                hamburgerBtn.setAttribute("aria-expanded", "false");
+            }
         });
-    });
+
+        // Link kattintásra bezárás
+        const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+        mobileLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                hamburgerBtn.classList.remove("active");
+                mobileMenu.classList.add("hidden");
+                hamburgerBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
 </script>
