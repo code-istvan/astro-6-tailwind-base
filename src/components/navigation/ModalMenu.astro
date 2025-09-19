@@ -7,16 +7,126 @@ const { currentPath } = Astro.props;
     id="mobile-menu-modal"
     class="fixed inset-0 bg-black bg-opacity-95 text-white hidden z-50 flex flex-col items-center justify-center transition-opacity duration-300"
 >
-    <nav class="flex flex-col space-y-8 text-3xl font-bold">
+    <nav
+        class="flex flex-col space-y-8 text-3xl font-bold w-full max-w-md px-8"
+    >
         {
             menuItems.map((item) => (
-                <a
-                    href={item.href}
-                    class={`offcanvas-nav-link ${currentPath === item.href ? "active" : ""}`}
-                >
-                    {item.label}
-                </a>
+                <div class="menu-item-container">
+                    <div class="flex items-center justify-between border-b border-gray-700 pb-4">
+                        <a
+                            href={item.href}
+                            class={`offcanvas-nav-link ${currentPath === item.href ? "active" : ""}`}
+                        >
+                            {item.label}
+                        </a>
+                        {item.submenu && (
+                            <button
+                                class="submenu-toggle text-4xl leading-none transition-transform duration-300"
+                                data-target={`submenu-${item.label.toLowerCase()}`}
+                            >
+                                +
+                            </button>
+                        )}
+                    </div>
+
+                    {item.submenu && (
+                        <div
+                            id={`submenu-${item.label.toLowerCase()}`}
+                            class="submenu overflow-hidden transition-all duration-300 max-h-0"
+                        >
+                            <div class="pt-4 pl-4 space-y-3">
+                                {item.submenu.map((subItem) => (
+                                    <a
+                                        href={subItem.href}
+                                        class={`block text-xl font-normal text-gray-300 hover:text-white transition-colors ${
+                                            currentPath === subItem.href
+                                                ? "text-white"
+                                                : ""
+                                        }`}
+                                    >
+                                        {subItem.label}
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </div>
             ))
         }
     </nav>
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const toggleButtons = document.querySelectorAll(".submenu-toggle");
+
+        toggleButtons.forEach((button) => {
+            button.addEventListener("click", (e) => {
+                e.preventDefault();
+
+                const targetId = button.getAttribute("data-target");
+                const submenu = document.getElementById(targetId);
+
+                if (submenu) {
+                    const isOpen =
+                        submenu.style.maxHeight &&
+                        submenu.style.maxHeight !== "0px";
+
+                    if (isOpen) {
+                        // Bezárás
+                        submenu.style.maxHeight = "0px";
+                        button.style.transform = "rotate(0deg)";
+                    } else {
+                        // Összes többi bezárása
+                        document
+                            .querySelectorAll(".submenu")
+                            .forEach((otherSubmenu) => {
+                                if (otherSubmenu !== submenu) {
+                                    otherSubmenu.style.maxHeight = "0px";
+                                }
+                            });
+                        document
+                            .querySelectorAll(".submenu-toggle")
+                            .forEach((otherButton) => {
+                                if (otherButton !== button) {
+                                    otherButton.style.transform =
+                                        "rotate(0deg)";
+                                }
+                            });
+
+                        // Megnyitás
+                        submenu.style.maxHeight = submenu.scrollHeight + "px";
+                        button.style.transform = "rotate(45deg)";
+                    }
+                }
+            });
+        });
+    });
+</script>
+
+<style>
+    .offcanvas-nav-link.active {
+        color: #ffffff;
+    }
+
+    .menu-item-container {
+        width: 100%;
+    }
+
+    .submenu-toggle {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .submenu-toggle:hover {
+        opacity: 0.8;
+    }
+
+    .submenu {
+        transition: max-height 0.3s ease-in-out;
+    }
+</style>
