@@ -62,10 +62,14 @@ const { currentPath } = Astro.props;
         const toggleButtons = document.querySelectorAll(".submenu-toggle");
 
         toggleButtons.forEach((button) => {
-            button.addEventListener("click", (e) => {
+            const buttonElement = button as HTMLElement;
+
+            buttonElement.addEventListener("click", (e) => {
                 e.preventDefault();
 
-                const targetId = button.getAttribute("data-target");
+                const targetId = buttonElement.getAttribute("data-target");
+                if (!targetId) return;
+
                 const submenu = document.getElementById(targetId);
 
                 if (submenu) {
@@ -76,28 +80,31 @@ const { currentPath } = Astro.props;
                     if (isOpen) {
                         // Bezárás
                         submenu.style.maxHeight = "0px";
-                        button.style.transform = "rotate(0deg)";
+                        buttonElement.style.transform = "rotate(0deg)";
                     } else {
                         // Összes többi bezárása
                         document
                             .querySelectorAll(".submenu")
                             .forEach((otherSubmenu) => {
                                 if (otherSubmenu !== submenu) {
-                                    otherSubmenu.style.maxHeight = "0px";
+                                    (
+                                        otherSubmenu as HTMLElement
+                                    ).style.maxHeight = "0px";
                                 }
                             });
                         document
                             .querySelectorAll(".submenu-toggle")
                             .forEach((otherButton) => {
-                                if (otherButton !== button) {
-                                    otherButton.style.transform =
-                                        "rotate(0deg)";
+                                if (otherButton !== buttonElement) {
+                                    (
+                                        otherButton as HTMLElement
+                                    ).style.transform = "rotate(0deg)";
                                 }
                             });
 
                         // Megnyitás
                         submenu.style.maxHeight = submenu.scrollHeight + "px";
-                        button.style.transform = "rotate(45deg)";
+                        buttonElement.style.transform = "rotate(45deg)";
                     }
                 }
             });
