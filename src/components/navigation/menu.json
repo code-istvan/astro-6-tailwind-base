@@ -1,7 +1,32 @@
 [
-    { "href": "/", "label": "Főoldal" },
-    { "href": "/rolam", "label": "Rólam" },
-    { "href": "/konzultáciok", "label": "Konzultációk" },
-    { "href": "/bejelentkezes", "label": "Bejelentkezés" },
-    { "href": "/kapcsolat", "label": "Kapcsolat" }
+    {
+        "href": "/",
+        "label": "Főoldal"
+    },
+    {
+        "href": "/rolam",
+        "label": "Rólam"
+    },
+    {
+        "href": "/szolgaltatasok",
+        "label": "Szolgáltatások",
+        "submenu": [
+            {
+                "href": "/szolgaltatasok/egyeni",
+                "label": "Egyéni"
+            },
+            {
+                "href": "/szolgaltatasok/csoportos",
+                "label": "Csoportos"
+            }
+        ]
+    },
+    {
+        "href": "/bejelentkezes",
+        "label": "Bejelentkezés"
+    },
+    {
+        "href": "/kapcsolat",
+        "label": "Kapcsolat"
+    }
 ]
