@@ -1,6 +1,21 @@
 ---
-import menuItems from "./menu.json";
+// File: src/components/MobileMenu.astro
+import rawMenu from "./menu.json";
 const { currentPath } = Astro.props;
+
+type SubItem = { href: string; label: string };
+type MenuItem = { href: string | null; label: string; submenu?: SubItem[] };
+const menuItems = rawMenu as MenuItem[];
+
+const slugify = (s: string) =>
+    s
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+const makeId = (label: string) => `submenu-${slugify(label)}`;
 ---
 
 <div
@@ -11,102 +26,130 @@ const { currentPath } = Astro.props;
         class="flex flex-col space-y-8 text-3xl font-bold w-full max-w-md px-8"
     >
         {
-            menuItems.map((item) => (
-                <div class="menu-item-container">
-                    <div class="flex items-center justify-between border-b border-gray-700 pb-4">
-                        <a
-                            href={item.href}
-                            class={`offcanvas-nav-link no-underline ${currentPath === item.href ? "active" : ""}`}
-                        >
-                            {item.label}
-                        </a>
-                        {item.submenu && (
-                            <button
-                                class="submenu-toggle text-4xl leading-none transition-transform duration-300"
-                                data-target={`submenu-${item.label.toLowerCase()}`}
+            menuItems.map((item) => {
+                const hasSubmenu =
+                    Array.isArray(item.submenu) && item.submenu.length > 0;
+                const submenuId = hasSubmenu ? makeId(item.label) : undefined;
+                const isClickable = item.href !== null; // Ez határozza meg, hogy kattintható-e
+
+                return (
+                    <div class="menu-item-container">
+                        <div class="flex items-center justify-between border-b border-gray-700 pb-4">
+                            {isClickable ? (
+                                // Kattintható link
+                                <a
+                                    href={item.href!}
+                                    class={`offcanvas-nav-link no-underline ${
+                                        currentPath === item.href
+                                            ? "active"
+                                            : ""
+                                    }`}
+                                >
+                                    {item.label}
+                                </a>
+                            ) : (
+                                // Nem kattintható címke (csak akkor, ha href === null)
+                                <span class="offcanvas-nav-text no-underline text-gray-300">
+                                    {item.label}
+                                </span>
+                            )}
+
+                            {hasSubmenu && (
+                                <button
+                                    type="button"
+                                    class="submenu-toggle submenu-icon text-4xl leading-none transition-transform duration-300"
+                                    data-target={submenuId}
+                                    aria-controls={submenuId}
+                                    aria-expanded="false"
+                                    aria-label={`${item.label} almenü nyit/zár`}
+                                >
+                                    +
+                                </button>
+                            )}
+                        </div>
+
+                        {hasSubmenu && (
+                            <div
+                                id={submenuId}
+                                class="submenu overflow-hidden transition-all duration-300 max-h-0"
                             >
-                                +
-                            </button>
+                                <div class="pt-4 pl-4 space-y-3">
+                                    {(item.submenu ?? []).map((subItem) => (
+                                        <a
+                                            href={subItem.href}
+                                            class={`block text-xl font-normal text-gray-300 hover:text-white transition-colors no-underline ${
+                                                currentPath === subItem.href
+                                                    ? "text-white"
+                                                    : ""
+                                            }`}
+                                        >
+                                            {subItem.label}
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
                         )}
                     </div>
-                    {item.submenu && (
-                        <div
-                            id={`submenu-${item.label.toLowerCase()}`}
-                            class="submenu overflow-hidden transition-all duration-300 max-h-0"
-                        >
-                            <div class="pt-4 pl-4 space-y-3">
-                                {item.submenu.map((subItem) => (
-                                    <a
-                                        href={subItem.href}
-                                        class={`block text-xl font-normal text-gray-300 hover:text-white transition-colors no-underline ${
-                                            currentPath === subItem.href
-                                                ? "text-white"
-                                                : ""
-                                        }`}
-                                    >
-                                        {subItem.label}
-                                    </a>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
-            ))
+                );
+            })
         }
     </nav>
 </div>
 
-<script>
+<script is:inline>
     document.addEventListener("DOMContentLoaded", () => {
-        const toggleButtons = document.querySelectorAll(".submenu-toggle");
+        const root = document.getElementById("mobile-menu-modal");
+        if (!root) return;
 
-        toggleButtons.forEach((button) => {
-            const buttonElement = button as HTMLElement;
+        const cssEscape =
+            window.CSS && CSS.escape
+                ? (s) => CSS.escape(s)
+                : (s) => s.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
 
-            buttonElement.addEventListener("click", (e) => {
-                e.preventDefault();
+        const setExpanded = (targetId, expanded) => {
+            root.querySelectorAll(
+                `.submenu-toggle[data-target="${cssEscape(targetId)}"]`
+            ).forEach((el) =>
+                el.setAttribute("aria-expanded", expanded ? "true" : "false")
+            );
+        };
 
-                const targetId = buttonElement.getAttribute("data-target");
-                if (!targetId) return;
-
-                const submenu = document.getElementById(targetId);
-
-                if (submenu) {
-                    const isOpen =
-                        submenu.style.maxHeight &&
-                        submenu.style.maxHeight !== "0px";
-
-                    if (isOpen) {
-                        // Bezárás
-                        submenu.style.maxHeight = "0px";
-                        buttonElement.style.transform = "rotate(0deg)";
-                    } else {
-                        // Összes többi bezárása
-                        document
-                            .querySelectorAll(".submenu")
-                            .forEach((otherSubmenu) => {
-                                if (otherSubmenu !== submenu) {
-                                    (
-                                        otherSubmenu as HTMLElement
-                                    ).style.maxHeight = "0px";
-                                }
-                            });
-                        document
-                            .querySelectorAll(".submenu-toggle")
-                            .forEach((otherButton) => {
-                                if (otherButton !== buttonElement) {
-                                    (
-                                        otherButton as HTMLElement
-                                    ).style.transform = "rotate(0deg)";
-                                }
-                            });
-
-                        // Megnyitás
-                        submenu.style.maxHeight = submenu.scrollHeight + "px";
-                        buttonElement.style.transform = "rotate(45deg)";
-                    }
+        const closeOthers = (exceptId) => {
+            root.querySelectorAll(".submenu").forEach((el) => {
+                if (el.id !== exceptId) el.style.maxHeight = "0px";
+            });
+            root.querySelectorAll(".submenu-toggle").forEach((btn) => {
+                if (btn.getAttribute("data-target") !== exceptId) {
+                    btn.setAttribute("aria-expanded", "false");
                 }
             });
+        };
+
+        const toggleById = (targetId) => {
+            const submenu = root.querySelector(`#${cssEscape(targetId)}`);
+            if (!submenu) return;
+
+            const isOpen =
+                submenu.style.maxHeight && submenu.style.maxHeight !== "0px";
+            if (isOpen) {
+                submenu.style.maxHeight = "0px";
+                setExpanded(targetId, false);
+            } else {
+                closeOthers(targetId);
+                submenu.style.maxHeight = submenu.scrollHeight + "px";
+                setExpanded(targetId, true);
+            }
+        };
+
+        // Csak a submenu toggle gombokra kattintás
+        root.addEventListener("click", (e) => {
+            const btn = e.target.closest(".submenu-toggle");
+            if (!btn || !root.contains(btn)) return;
+            e.preventDefault();
+
+            const targetId = btn.getAttribute("data-target");
+            if (!targetId) return;
+            toggleById(targetId);
         });
     });
 </script>
@@ -114,6 +157,11 @@ const { currentPath } = Astro.props;
 <style>
     .offcanvas-nav-link.active {
         color: #ffffff;
+    }
+
+    .offcanvas-nav-text {
+        color: #d1d5db; /* text-gray-300 színe */
+        cursor: default; /* Alapértelmezett kurzor, nem pointer */
     }
 
     .menu-item-container {
@@ -128,8 +176,8 @@ const { currentPath } = Astro.props;
         user-select: none;
     }
 
-    .submenu-toggle:hover {
-        opacity: 0.8;
+    .submenu-icon[aria-expanded="true"] {
+        transform: rotate(45deg);
     }
 
     .submenu {
