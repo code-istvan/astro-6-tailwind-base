@@ -33,8 +33,37 @@ const makeId = (label: string) => `submenu-${slugify(label)}`;
                 const isClickable = item.href !== null; // Ez határozza meg, hogy kattintható-e
 
                 return (
-                    <div class="menu-item-container">
-                        <div class="flex items-center justify-between border-b border-gray-700 pb-4">
+                    <div
+                        class={`menu-item-container ${hasSubmenu ? "has-submenu" : ""}`}
+                    >
+                        <div
+                            class={`flex items-center justify-between pb-4 ${
+                                !isClickable && hasSubmenu
+                                    ? "submenu-toggle cursor-pointer"
+                                    : ""
+                            }`}
+                            data-target={
+                                !isClickable && hasSubmenu
+                                    ? submenuId
+                                    : undefined
+                            }
+                            role={
+                                !isClickable && hasSubmenu
+                                    ? "button"
+                                    : undefined
+                            }
+                            tabindex={
+                                !isClickable && hasSubmenu ? "0" : undefined
+                            }
+                            aria-controls={
+                                !isClickable && hasSubmenu
+                                    ? submenuId
+                                    : undefined
+                            }
+                            aria-expanded={
+                                !isClickable && hasSubmenu ? "false" : undefined
+                            }
+                        >
                             {isClickable ? (
                                 // Kattintható link
                                 <a
@@ -48,7 +77,7 @@ const makeId = (label: string) => `submenu-${slugify(label)}`;
                                     {item.label}
                                 </a>
                             ) : (
-                                // Nem kattintható címke (csak akkor, ha href === null)
+                                // Nem kattintható címke
                                 <span class="offcanvas-nav-text no-underline text-gray-300">
                                     {item.label}
                                 </span>
@@ -141,13 +170,24 @@ const makeId = (label: string) => `submenu-${slugify(label)}`;
             }
         };
 
-        // Csak a submenu toggle gombokra kattintás
+        // Submenu toggle - mind a + gomb, mind a null href-es label
         root.addEventListener("click", (e) => {
             const btn = e.target.closest(".submenu-toggle");
             if (!btn || !root.contains(btn)) return;
             e.preventDefault();
 
             const targetId = btn.getAttribute("data-target");
+            if (!targetId) return;
+            toggleById(targetId);
+        });
+
+        // Billentyűzet kezelés (Enter/Space) az egész sorra
+        root.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            const el = e.target.closest(".submenu-toggle");
+            if (!el || !el.classList.contains("submenu-toggle")) return;
+            e.preventDefault();
+            const targetId = el.getAttribute("data-target");
             if (!targetId) return;
             toggleById(targetId);
         });
@@ -161,11 +201,16 @@ const makeId = (label: string) => `submenu-${slugify(label)}`;
 
     .offcanvas-nav-text {
         color: #d1d5db; /* text-gray-300 színe */
-        cursor: default; /* Alapértelmezett kurzor, nem pointer */
+        cursor: default;
     }
 
     .menu-item-container {
         width: 100%;
+        border-bottom: 1px solid #374151; /* border-gray-700 */
+    }
+
+    .menu-item-container:last-child {
+        border-bottom: none; /* Utolsó elemnél ne legyen border */
     }
 
     .submenu-toggle {
