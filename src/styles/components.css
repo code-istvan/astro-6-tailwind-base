@@ -1,0 +1,20 @@
+/* components.css */
+
+/* Full viewport width utility - kitöri a szülő konténerből */
+.full-bleed {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+}
+
+/* Header full bleed - Tailwind v4 kompatibilis */
+.header-full-bleed {
+    background-color: red;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+}

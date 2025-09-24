@@ -1,6 +1,7 @@
 ---
 import Header from "../components/core/Header.astro";
 import Footer from "../components/core/Footer.astro";
+import "../styles/global.css";
 
 export interface Props {
     title: string;
@@ -19,40 +20,62 @@ const currentPath = Astro.url.pathname;
         <title>{title}</title>
         <meta name="description" content={description} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <style>
-            @import "tailwindcss";
-        </style>
+
+        <!-- Font preloads - ide, a favicon után -->
+        <link
+            rel="preload"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            as="style"
+            onload="this.onload=null;this.rel='stylesheet'"
+        />
+        <link
+            rel="preload"
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+            as="style"
+            onload="this.onload=null;this.rel='stylesheet'"
+        />
+
+        <!-- Fallback ha JavaScript ki van kapcsolva -->
+        <noscript>
+            <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            />
+            <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+            />
+        </noscript>
     </head>
+
     <body
-        class="min-h-screen bg-gray-50 font-sans flex flex-col overflow-x-hidden max-w-screen"
+        class="min-h-screen bg-gray-50 font-sans flex flex-col overflow-x-hidden"
     >
         <Header />
-        <main class="flex-grow max-w-6xl mx-auto w-full">
+        <main class="flex-grow max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
             <slot />
         </main>
         <Footer />
     </body>
+
+    <!-- <style>
+        /* Hide scrollbar START */
+        /* Webkit browsers (Safari, Chrome, Edge) */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Firefox */
+        html {
+            scrollbar-width: none;
+        }
+
+        /* IE and Edge legacy */
+        body {
+            -ms-overflow-style: none;
+        }
+
+        /* Hide scrollbar END */
+    </style> -->
 </html>
-
-<style>
-    @import "tailwindcss";
-
-    /* Hide scrollbar START */
-    /* Webkit browsers (Safari, Chrome, Edge) */
-    ::-webkit-scrollbar {
-        width: 0px;
-        background: transparent;
-    }
-
-    /* Firefox */
-    html {
-        scrollbar-width: none;
-    }
-
-    /* IE and Edge legacy */
-    body {
-        -ms-overflow-style: none;
-    }
-
-    /* Hide scrollbar END */
-</style>
