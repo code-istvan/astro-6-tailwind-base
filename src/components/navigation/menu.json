@@ -12,11 +12,11 @@
         "label": "Szolgáltatások",
         "submenu": [
             {
-                "href": "/szolgaltatasok/egyeni",
+                "href": "/egyeni-konzultacio",
                 "label": "Egyéni"
             },
             {
-                "href": "/szolgaltatasok/csoportos",
+                "href": "/csoportos-foglalkozasok",
                 "label": "Csoportos"
             }
         ]
