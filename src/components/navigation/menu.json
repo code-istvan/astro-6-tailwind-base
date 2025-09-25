@@ -13,11 +13,11 @@
         "submenu": [
             {
                 "href": "/egyeni-konzultacio",
-                "label": "Egyéni"
+                "label": "Egyéni kozultáció"
             },
             {
                 "href": "/csoportos-foglalkozasok",
-                "label": "Csoportos"
+                "label": "Csoportos foglalkozások"
             }
         ]
     },
