@@ -1,32 +1,32 @@
 [
-    {
-        "href": "/",
-        "label": "Főoldal"
-    },
-    {
-        "href": "/rolam",
-        "label": "Rólam"
-    },
-    {
-        "href": null,
-        "label": "Szolgáltatások",
-        "submenu": [
-            {
-                "href": "/egyeni-konzultacio",
-                "label": "Egyéni kozultáció"
-            },
-            {
-                "href": "/csoportos-foglalkozasok",
-                "label": "Csoportos foglalkozások"
-            }
-        ]
-    },
-    {
-        "href": "/bejelentkezes",
-        "label": "Bejelentkezés"
-    },
-    {
-        "href": "/kapcsolat",
-        "label": "Kapcsolat"
-    }
+  {
+    "href": "/",
+    "label": "Főoldal"
+  },
+  {
+    "href": "/about",
+    "label": "About"
+  },
+  {
+    "href": null,
+    "label": "Szolgáltatások",
+    "submenu": [
+      {
+        "href": "/page2",
+        "label": "Page2"
+      },
+      {
+        "href": "/page3",
+        "label": "Page3"
+      }
+    ]
+  },
+  {
+    "href": "/page4",
+    "label": "Page4"
+  },
+  {
+    "href": "/kapcsolat",
+    "label": "Kapcsolat"
+  }
 ]
