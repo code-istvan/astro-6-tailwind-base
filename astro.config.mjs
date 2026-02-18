@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://astro-tailwind-base.netlify.app",
   vite: {
     plugins: [tailwindcss()],
   },
