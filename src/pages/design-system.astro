@@ -1,595 +1,380 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-// Színpaletta definíció
-const colorPalette = {
-    shades: {
-        name: "shades",
-        label: "shades",
-        primary: {
-            name: "dust grey",
-            value: "neutral-500",
-            hex: "#DDDAD5",
-            hsl: "HSL:38 11 85 100",
-        },
-        scale: [
-            { weight: 50, value: "neutral-50", hex: "#FAFAF9" },
-            { weight: 100, value: "neutral-100", hex: "#F5F5F4" },
-            { weight: 200, value: "neutral-200", hex: "#E7E5E4" },
-            { weight: 300, value: "neutral-300", hex: "#D6D3D1" },
-            { weight: 400, value: "neutral-400", hex: "#A8A29E" },
-            { weight: 500, value: "neutral-500", hex: "#78716C" },
-            { weight: 600, value: "neutral-600", hex: "#57534E" },
-            { weight: 700, value: "neutral-700", hex: "#44403C" },
-            { weight: 800, value: "neutral-800", hex: "#292524" },
-            { weight: 900, value: "neutral-900", hex: "#1C1917" },
-            { weight: 950, value: "neutral-950", hex: "#0A0A0A" },
-        ],
-    },
-    hues: {
-        name: "hues",
-        label: "hues",
-        primary: {
-            name: "tea green",
-            value: "primary-500",
-            hex: "#D4EEC4",
-            hsl: "HSL:97 55 85 100",
-        },
-        scales: [
-            {
-                name: "green",
-                colors: [
-                    { weight: 50, value: "primary-50", hex: "#F7FEF4" },
-                    { weight: 100, value: "primary-100", hex: "#ECFCE5" },
-                    { weight: 200, value: "primary-200", hex: "#DCF9CE" },
-                    { weight: 300, value: "primary-300", hex: "#C8F4B4" },
-                    { weight: 400, value: "primary-400", hex: "#A7E88A" },
-                    { weight: 500, value: "primary-500", hex: "#86D968" },
-                    { weight: 600, value: "primary-600", hex: "#65B946" },
-                    { weight: 700, value: "primary-700", hex: "#4D9234" },
-                    { weight: 800, value: "primary-800", hex: "#3D7329" },
-                    { weight: 900, value: "primary-900", hex: "#2F5A1F" },
-                    { weight: 950, value: "primary-950", hex: "#1A3311" },
-                ],
-            },
-            {
-                name: "purple",
-                colors: [
-                    { weight: 50, value: "complementary-50", hex: "#FAF5FF" },
-                    { weight: 100, value: "complementary-100", hex: "#F3E8FF" },
-                    { weight: 200, value: "complementary-200", hex: "#E9D5FF" },
-                    { weight: 300, value: "complementary-300", hex: "#D8B4FE" },
-                    { weight: 400, value: "complementary-400", hex: "#C084FC" },
-                    { weight: 500, value: "complementary-500", hex: "#A855F7" },
-                    { weight: 600, value: "complementary-600", hex: "#9333EA" },
-                    { weight: 700, value: "complementary-700", hex: "#7E22CE" },
-                    { weight: 800, value: "complementary-800", hex: "#6B21A8" },
-                    { weight: 900, value: "complementary-900", hex: "#581C87" },
-                    { weight: 950, value: "complementary-950", hex: "#3B0764" },
-                ],
-            },
-        ],
-    },
-    accent: {
-        name: "accent",
-        label: "accent",
-        primary: {
-            name: "lime cream",
-            value: "accent-500",
-            hex: "#E4FE41",
-            hsl: "HSL:68 99 63 100",
-        },
-        scale: [
-            { weight: 50, value: "accent-50", hex: "#FDFDE8" },
-            { weight: 100, value: "accent-100", hex: "#FAFCC2" },
-            { weight: 200, value: "accent-200", hex: "#F8FC88" },
-            { weight: 300, value: "accent-300", hex: "#F5FA44" },
-            { weight: 400, value: "accent-400", hex: "#EDF212" },
-            { weight: 500, value: "accent-500", hex: "#DDE006" },
-            { weight: 600, value: "accent-600", hex: "#BDB802" },
-            { weight: 700, value: "accent-700", hex: "#978A06" },
-            { weight: 800, value: "accent-800", hex: "#7C6D0C" },
-            { weight: 900, value: "accent-900", hex: "#695B10" },
-            { weight: 950, value: "accent-950", hex: "#3D3305" },
-        ],
-    },
-};
+const primaryShades = [
+  { name: "50", value: "#f0f7fc" },
+  { name: "100", value: "#e0eef9" },
+  { name: "200", value: "#b8d9f2" },
+  { name: "300", value: "#90c4eb" },
+  { name: "400", value: "#81b6e1" },
+  { name: "500", value: "#7299B2" },
+  { name: "600", value: "#5f839c" },
+  { name: "700", value: "#4c6d86" },
+  { name: "800", value: "#3a5770" },
+  { name: "900", value: "#28415a" },
+  { name: "950", value: "#1a2d40" },
+];
+
+const neutralShades = [
+  { name: "50", value: "#fafafa" },
+  { name: "100", value: "#f5f5f5" },
+  { name: "200", value: "#ebebeb" },
+  { name: "300", value: "#e0e0e0" },
+  { name: "400", value: "#d6d6d6" },
+  { name: "500", value: "#D2D2D1" },
+  { name: "600", value: "#8a8a8a" },
+  { name: "700", value: "#6b6b6b" },
+  { name: "800", value: "#525252" },
+  { name: "900", value: "#3a3a3a" },
+  { name: "950", value: "#1f1f1f" },
+];
+
+const accentShades = [
+  { name: "50", value: "#ffffe6" },
+  { name: "100", value: "#ffffb3" },
+  { name: "200", value: "#ffff80" },
+  { name: "300", value: "#fff94d" },
+  { name: "400", value: "#fff226" },
+  { name: "500", value: "#FFF903" },
+  { name: "600", value: "#e6e000" },
+  { name: "700", value: "#bfba00" },
+  { name: "800", value: "#999500" },
+  { name: "900", value: "#736f00" },
+  { name: "950", value: "#4d4a00" },
+];
+
+const heroColors = [
+  {
+    label: "shades",
+    name: "titan white",
+    role: "neutral 500",
+    hex: "#FFFFFF",
+    hsl: "HSL:0 0 100 100",
+    bgClass: "bg-white border border-neutral-300",
+    textClass: "text-neutral-900",
+  },
+  {
+    label: "primary",
+    name: "sky blue",
+    role: "primary 500",
+    hex: "#7299B2",
+    hsl: "HSL:203 29 57 100",
+    bgClass: "bg-primary-500",
+    textClass: "text-white",
+  },
+  {
+    label: "complementary",
+    name: "ash grey",
+    role: "complementary 500",
+    hex: "#D2D2D1",
+    hsl: "HSL:60 1 82 100",
+    bgClass: "bg-neutral-500",
+    textClass: "text-neutral-900",
+  },
+  {
+    label: "accent",
+    name: "lemon yellow",
+    role: "accent 500",
+    hex: "#FFF903",
+    hsl: "HSL:56 94 61 100",
+    bgClass: "bg-accent-500",
+    textClass: "text-neutral-900",
+  },
+];
 
 const fonts = [
-    {
-        name: "Atkinson Hyperlegible Mono",
-        family: "font-mono",
-        sample: "AaBbCcDdEeFfGg • 0123456789",
-        weights: ["Regular", "Bold"],
-    },
-    {
-        name: "Lato",
-        family: "font-sans",
-        sample: "AaBbCcDdEeFfGg • 0123456789",
-        weights: ["Regular", "Bold"],
-    },
+  {
+    name: "Sora",
+    role: "Headings & Display",
+    weights: ["Regular", "Bold"],
+    weightHighlight: [false, true],
+    sample: "AaBbCcDdEeFfGg • 0123456789",
+  },
+  {
+    name: "DM Sans",
+    role: "Body & UI",
+    weights: ["Regular", "Bold", "Bold"],
+    weightHighlight: [false, false, true],
+    sample: "AaBbCcDdEeFfGg • 0123456789",
+  },
 ];
-const typographyScale = {
-    desktop: [
-        {
-            label: "D1",
-            name: "display large",
-            class: "text-7xl font-bold",
-            size: "72px",
-        },
-        {
-            label: "D2",
-            name: "display",
-            class: "text-6xl font-bold",
-            size: "60px",
-        },
-        {
-            label: "H1",
-            name: "heading 1",
-            class: "text-5xl font-bold",
-            size: "48px",
-        },
-        {
-            label: "H2",
-            name: "heading 2",
-            class: "text-4xl font-bold",
-            size: "36px",
-        },
-        {
-            label: "H3",
-            name: "HEADING 2",
-            class: "text-3xl font-bold uppercase",
-            size: "30px",
-        },
-        {
-            label: "H4",
-            name: "heading 4",
-            class: "text-2xl font-semibold",
-            size: "24px",
-        },
-        { label: "", name: "lead", class: "text-xl", size: "20px" },
-        { label: "", name: "body 1", class: "text-base", size: "16px" },
-        { label: "", name: "body 3", class: "text-sm", size: "14px" },
-        { label: "", name: "link", class: "text-base underline", size: "16px" },
-        {
-            label: "",
-            name: "MENU ITEM",
-            class: "text-sm font-semibold uppercase",
-            size: "14px",
-        },
-        {
-            label: "",
-            name: "BUTTON 1",
-            class: "text-base font-semibold uppercase",
-            size: "16px",
-        },
-        {
-            label: "",
-            name: "button 2",
-            class: "text-sm font-medium",
-            size: "14px",
-        },
-    ],
-    mobile: [
-        {
-            label: "D1",
-            name: "display large",
-            class: "text-5xl font-bold",
-            size: "48px",
-        },
-        {
-            label: "D2",
-            name: "display",
-            class: "text-4xl font-bold",
-            size: "36px",
-        },
-        {
-            label: "H1",
-            name: "heading 1",
-            class: "text-3xl font-bold",
-            size: "30px",
-        },
-        {
-            label: "H2",
-            name: "heading 2",
-            class: "text-2xl font-bold",
-            size: "24px",
-        },
-        {
-            label: "H3",
-            name: "HEADING 2",
-            class: "text-xl font-bold uppercase",
-            size: "20px",
-        },
-        {
-            label: "H4",
-            name: "heading 4",
-            class: "text-lg font-semibold",
-            size: "18px",
-        },
-        { label: "", name: "lead", class: "text-base", size: "16px" },
-        { label: "", name: "body 1", class: "text-base", size: "16px" },
-        { label: "", name: "body 3", class: "text-sm", size: "14px" },
-        { label: "", name: "link", class: "text-base underline", size: "16px" },
-        {
-            label: "",
-            name: "MENU ITEM",
-            class: "text-sm font-semibold uppercase",
-            size: "14px",
-        },
-        {
-            label: "",
-            name: "BUTTON 1",
-            class: "text-base font-semibold uppercase",
-            size: "16px",
-        },
-        {
-            label: "",
-            name: "button 2",
-            class: "text-sm font-medium",
-            size: "14px",
-        },
-    ],
-};
 
-const layoutBreakpoints = [
-    { name: "mobile-small", size: "20rem", pixels: "448px" },
-    { name: "mobile-large", size: "36rem", pixels: "576px" },
-    { name: "tablet", size: "48rem", pixels: "768px" },
-    { name: "desktop-small", size: "64rem", pixels: "1024px" },
-    { name: "desktop-large", size: "80rem", pixels: "1280px" },
+const typeScale = [
+  { tag: "D1", label: "display large", desktop: "4.5rem", mobile: "2.25rem", font: "heading", weight: "font-bold", transform: "" },
+  { tag: "D2", label: "display", desktop: "3.5rem", mobile: "1.75rem", font: "heading", weight: "font-bold", transform: "" },
+  { tag: "H1", label: "heading 1", desktop: "2.5rem", mobile: "1.5rem", font: "heading", weight: "font-normal", transform: "" },
+  { tag: "H2", label: "HEADING 2", desktop: "1.25rem", mobile: "1rem", font: "heading", weight: "font-normal", transform: "uppercase tracking-widest" },
+  { tag: "lead", label: "lead", desktop: "1.25rem", mobile: "1.125rem", font: "sans", weight: "font-normal", transform: "" },
+  { tag: "body 1", label: "body 1", desktop: "1rem", mobile: "1rem", font: "sans", weight: "font-normal", transform: "" },
+  { tag: "body 2", label: "body 2", desktop: "0.875rem", mobile: "0.875rem", font: "sans", weight: "font-normal", transform: "" },
+  { tag: "MENU ITEM", label: "MENU ITEM", desktop: "0.875rem", mobile: "0.875rem", font: "sans", weight: "font-medium", transform: "uppercase tracking-wider" },
+  { tag: "BUTTON 1", label: "BUTTON 1", desktop: "0.875rem", mobile: "0.875rem", font: "sans", weight: "font-bold", transform: "uppercase tracking-wider" },
+  { tag: "button 2", label: "button 2", desktop: "0.875rem", mobile: "0.875rem", font: "sans", weight: "font-medium", transform: "" },
 ];
 ---
 
-<Layout
-    title="UI Library - Kisanna"
-    description="Kisanna design system és komponens könyvtár"
->
-    <!-- Hero -->
-    <section class="bg-gradient-to-r from-purple-50 to-pink-50 py-16">
-        <div class="px-4 max-w-5xl mx-auto">
-            <div class="max-w-4xl mx-auto text-center">
-                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-                    kisanna UI library
-                </h1>
-            </div>
-        </div>
-    </section>
+<Layout title="Design System — Valmis Group New Site">
+  <div class="py-12 sm:py-16">
 
-    <!-- Colors Section -->
-    <section class="py-16 px-4 max-w-7xl mx-auto">
-        <h2 class="text-3xl font-bold text-gray-800 mb-12">COLORS</h2>
+    <!-- Project Name -->
+    <p class="text-sm font-mono tracking-widest uppercase text-primary-600 mb-2">Design System</p>
+    <h1 class="font-heading text-4xl sm:text-5xl font-bold tracking-tight text-neutral-950 mb-4">
+      Valmis Group New Site
+    </h1>
+    <div class="h-px bg-neutral-300 mb-16"></div>
 
-        <!-- Primary Color Cards -->
-        <div class="bg-white rounded-3xl border border-gray-200 p-8 mb-16">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Shades Card -->
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-500">
-                        {colorPalette.shades.label}
-                    </p>
-                    <div
-                        class="h-32 rounded-xl"
-                        style={`background-color: ${colorPalette.shades.primary.hex}`}
-                    >
-                    </div>
-                    <div class="space-y-1">
-                        <p class="text-sm font-medium text-gray-700">
-                            {colorPalette.shades.primary.name}
-                        </p>
-                        <p class="text-xs text-gray-500">
-                            {colorPalette.shades.primary.value}
-                        </p>
-                        <p class="text-xs text-gray-400 font-mono">
-                            {colorPalette.shades.primary.hex}
-                        </p>
-                        <p class="text-xs text-gray-400">
-                            {colorPalette.shades.primary.hsl}
-                        </p>
-                    </div>
-                </div>
+    <!-- ==================== COLOURS ==================== -->
+    <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 uppercase mb-16">
+      Colours
+    </h2>
 
-                <!-- Hues Card (Green) -->
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-500">
-                        {colorPalette.hues.label}
-                    </p>
-                    <div
-                        class="h-32 rounded-xl"
-                        style={`background-color: ${colorPalette.hues.primary.hex}`}
-                    >
-                    </div>
-                    <div class="space-y-1">
-                        <p class="text-sm font-medium text-gray-700">
-                            {colorPalette.hues.primary.name}
-                        </p>
-                        <p class="text-xs text-gray-500">
-                            {colorPalette.hues.primary.value}
-                        </p>
-                        <p class="text-xs text-gray-400 font-mono">
-                            {colorPalette.hues.primary.hex}
-                        </p>
-                        <p class="text-xs text-gray-400">
-                            {colorPalette.hues.primary.hsl}
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Complementary Card (Purple) -->
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-500">complementary</p>
-                    <div
-                        class="h-32 rounded-xl"
-                        style="background-color: #9B5DE5"
-                    >
-                    </div>
-                    <div class="space-y-1">
-                        <p class="text-sm font-medium text-gray-700">
-                            lavender purple
-                        </p>
-                        <p class="text-xs text-gray-500">complementary-500</p>
-                        <p class="text-xs text-gray-400 font-mono">#9B5DE5</p>
-                        <p class="text-xs text-gray-400">HSL:267 72 63 100</p>
-                    </div>
-                </div>
-
-                <!-- Accent Card -->
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-500">
-                        {colorPalette.accent.label}
-                    </p>
-                    <div
-                        class="h-32 rounded-xl"
-                        style={`background-color: ${colorPalette.accent.primary.hex}`}
-                    >
-                    </div>
-                    <div class="space-y-1">
-                        <p class="text-sm font-medium text-gray-700">
-                            {colorPalette.accent.primary.name}
-                        </p>
-                        <p class="text-xs text-gray-500">
-                            {colorPalette.accent.primary.value}
-                        </p>
-                        <p class="text-xs text-gray-400 font-mono">
-                            {colorPalette.accent.primary.hex}
-                        </p>
-                        <p class="text-xs text-gray-400">
-                            {colorPalette.accent.primary.hsl}
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Shades Section -->
-        <div class="mb-16">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">shades</h3>
-
-            <div
-                class="flex items-stretch gap-0 rounded-xl overflow-hidden shadow-sm"
-            >
-                {
-                    colorPalette.shades.scale.map((color) => (
-                        <div
-                            class="flex-1 min-h-[120px] relative group cursor-pointer transition-all"
-                            style={`background-color: ${color.hex}`}
-                        >
-                            <div class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span
-                                    class={`text-xs font-mono ${color.weight >= 600 ? "text-white" : "text-gray-800"}`}
-                                >
-                                    {color.weight}
-                                </span>
-                            </div>
-                        </div>
-                    ))
-                }
-            </div>
-
-            <div class="flex items-center gap-0 mt-2">
-                {
-                    colorPalette.shades.scale.map((color) => (
-                        <div class="flex-1 text-left">
-                            <span class="text-xs text-gray-400">
-                                {color.weight}
-                            </span>
-                        </div>
-                    ))
-                }
-            </div>
-        </div>
-
-        <!-- Hues Section (Green + Purple together) -->
-        <div class="mb-16">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">hues</h3>
-
-            <div class="space-y-0">
-                {
-                    colorPalette.hues.scales.map((scale) => (
-                        <div class="flex items-stretch gap-0 rounded-xl overflow-hidden shadow-sm mb-0">
-                            {scale.colors.map((color) => (
-                                <div
-                                    class="flex-1 min-h-[80px] relative group cursor-pointer transition-all"
-                                    style={`background-color: ${color.hex}`}
-                                >
-                                    <div class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <span
-                                            class={`text-xs font-mono ${color.weight >= 600 ? "text-white" : "text-gray-800"}`}
-                                        >
-                                            {color.weight}
-                                        </span>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    ))
-                }
-            </div>
-
-            <div class="flex items-center gap-0 mt-2">
-                {
-                    colorPalette.hues.scales[0].colors.map((color) => (
-                        <div class="flex-1 text-left">
-                            <span class="text-xs text-gray-400">
-                                {color.weight}
-                            </span>
-                        </div>
-                    ))
-                }
-            </div>
-        </div>
-
-        <!-- Accent Section -->
-        <div class="mb-16">
-            <h3 class="text-2xl font-bold text-gray-800 mb-6">accent</h3>
-
-            <div
-                class="flex items-stretch gap-0 rounded-xl overflow-hidden shadow-sm"
-            >
-                {
-                    colorPalette.accent.scale.map((color) => (
-                        <div
-                            class="flex-1 min-h-[120px] relative group cursor-pointer transition-all"
-                            style={`background-color: ${color.hex}`}
-                        >
-                            <div class="absolute inset-0 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span
-                                    class={`text-xs font-mono ${color.weight >= 600 ? "text-white" : "text-gray-800"}`}
-                                >
-                                    {color.weight}
-                                </span>
-                            </div>
-                        </div>
-                    ))
-                }
-            </div>
-
-            <div class="flex items-center gap-0 mt-2">
-                {
-                    colorPalette.accent.scale.map((color) => (
-                        <div class="flex-1 text-left">
-                            <span class="text-xs text-gray-400">
-                                {color.weight}
-                            </span>
-                        </div>
-                    ))
-                }
-            </div>
-        </div>
-    </section>
-    <!-- Fonts Section -->
-    <section class="py-16 px-4 max-w-7xl mx-auto">
-        <h2 class="text-3xl font-bold text-gray-800 mb-12">FONTS</h2>
-
-        <!-- Font Cards -->
-        <div class="bg-white rounded-3xl border border-gray-200 p-4 md:p-8 mb-16">
-          <div class="grid grid-cols-1 gap-4 md:gap-6">
-            {fonts.map((font) => (
-              <div class="bg-black text-white p-6 rounded-xl">
-                <div class="flex flex-col sm:flex-row items-start sm:items-stretch gap-4 sm:gap-6">
-                  <!-- Aa ikon -->
-                  <div class="flex items-center justify-center flex-shrink-0">
-                    <span class={`text-5xl sm:text-6xl ${font.family}`}>Aa</span>
-                  </div>
-
-                  <!-- Font név -->
-                  <div class="flex flex-col justify-center flex-shrink-0">
-                    <h3 class="text-sm font-medium leading-tight whitespace-nowrap">{font.name.split(' ')[0]}</h3>
-                    <h3 class="text-sm font-medium leading-tight whitespace-nowrap">{font.name.split(' ').slice(1).join(' ')}</h3>
-                  </div>
-
-                  <!-- Elválasztó vonal - csak desktop-on -->
-                  <div class="hidden sm:block w-px bg-gray-700 flex-shrink-0"></div>
-
-                  <!-- Sample text és weights -->
-                  <div class="flex-1 min-w-0">
-                    <p class={`text-base sm:text-lg mb-2 ${font.family} break-all`}>{font.sample}</p>
-                    <div class="flex gap-4 text-xs text-gray-400">
-                      {font.weights.map((weight) => (
-                        <span>{weight}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+    <!-- Hero Color Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+      {heroColors.map((color) => (
+        <div>
+          <p class="text-sm font-medium text-primary-700 mb-2 font-mono tracking-wide">
+            {color.label}
+          </p>
+          <div class={`${color.bgClass} rounded-xl aspect-[4/3] shadow-sm`}></div>
+          <div class="mt-3 space-y-0.5">
+            <p class="text-sm font-semibold text-neutral-900">{color.name}</p>
+            <p class="text-xs font-mono text-neutral-600">{color.role}</p>
+            <p class="text-xs font-mono text-neutral-600">{color.hex}</p>
+            <p class="text-xs font-mono text-neutral-500">{color.hsl}</p>
           </div>
         </div>
+      ))}
+    </div>
 
-        <!-- Typography Scale -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Desktop -->
-            <div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-6">desktop</h3>
-                <div class="space-y-3">
-                    {
-                        typographyScale.desktop.map((type) => (
-                            <div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
-                                {type.label && (
-                                    <span class="text-sm text-gray-400 font-mono w-8">
-                                        {type.label}
-                                    </span>
-                                )}
-                                <span class={`flex-1 ${type.class}`}>
-                                    {type.name}
-                                </span>
-                            </div>
-                        ))
-                    }
-                </div>
-            </div>
+    <!-- Shade Strips -->
+    <div class="space-y-12">
 
-            <!-- Mobile / Tablet -->
-            <div>
-                <h3 class="text-2xl font-bold text-gray-800 mb-6">
-                    mobile / tablet
-                </h3>
-                <div class="space-y-3">
-                    {
-                        typographyScale.mobile.map((type) => (
-                            <div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center gap-4">
-                                {type.label && (
-                                    <span class="text-sm text-gray-400 font-mono w-8">
-                                        {type.label}
-                                    </span>
-                                )}
-                                <span class={`flex-1 ${type.class}`}>
-                                    {type.name}
-                                </span>
-                            </div>
-                        ))
-                    }
-                </div>
-            </div>
+      <!-- Primary Hues -->
+      <section>
+        <div class="flex items-center gap-4 mb-4">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-neutral-950 lowercase">hues</h2>
+          <div class="flex-1 h-px bg-primary-500"></div>
         </div>
-    </section>
-    <!-- Layout Section -->
-    <section class="py-16 px-4 max-w-7xl mx-auto">
-      <h2 class="text-3xl font-bold text-gray-800 mb-12">LAYOUT</h2>
-
-      <div class="bg-white rounded-3xl border border-gray-200 p-4 md:p-8">
-        <div class="space-y-6">
-          {layoutBreakpoints.map((breakpoint, index) => {
-            // Vizuális skálázás - a nagyobb breakpointokat arányosan kicsinyítjük
-            const visualScale = index < 2 ? 1 : index === 2 ? 0.8 : index === 3 ? 0.7 : 0.6;
-            const baseWidth = parseInt(breakpoint.pixels);
-            const scaledWidth = baseWidth * visualScale;
-
-            return (
-              <div class="flex flex-col sm:flex-row items-start gap-3 sm:gap-6">
-                <div
-                  class="bg-gray-200 border border-gray-300 rounded-lg flex-shrink-0"
-                  style={`width: 100%; max-width: ${scaledWidth}px; height: ${100 + index * 30}px;`}
-                ></div>
-                <div class="text-sm text-gray-600 sm:pt-2 flex-shrink-0">
-                  <p class="font-semibold text-gray-800">{breakpoint.name}</p>
-                  <p>{breakpoint.size}</p>
-                  <p>{breakpoint.pixels}</p>
-                </div>
+        <div class="flex rounded-xl overflow-hidden shadow-sm">
+          {primaryShades.map((shade) => (
+            <div
+              class="flex-1 aspect-[1/1.2] sm:aspect-[1/0.8] relative group cursor-pointer transition-all duration-200 hover:flex-[1.5]"
+              style={`background-color: ${shade.value}`}
+            >
+              <div class="absolute bottom-0 left-0 right-0 p-1 sm:p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <p class={`text-[10px] sm:text-xs font-mono ${parseInt(shade.name) >= 600 ? 'text-white/80' : 'text-neutral-800/80'}`}>
+                  {shade.value}
+                </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
+        </div>
+        <div class="flex mt-1">
+          {primaryShades.map((shade) => (
+            <div class="flex-1">
+              <p class="text-[10px] sm:text-xs font-mono text-neutral-500 text-center">{shade.name}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Neutral Greys -->
+      <section>
+        <div class="flex items-center gap-4 mb-4">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-neutral-950 lowercase">greys</h2>
+          <div class="flex-1 h-px bg-neutral-500"></div>
+        </div>
+        <div class="flex rounded-xl overflow-hidden shadow-sm">
+          {neutralShades.map((shade) => (
+            <div
+              class="flex-1 aspect-[1/1.2] sm:aspect-[1/0.8] relative group cursor-pointer transition-all duration-200 hover:flex-[1.5]"
+              style={`background-color: ${shade.value}`}
+            >
+              <div class="absolute bottom-0 left-0 right-0 p-1 sm:p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <p class={`text-[10px] sm:text-xs font-mono ${parseInt(shade.name) >= 600 ? 'text-white/80' : 'text-neutral-800/80'}`}>
+                  {shade.value}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="flex mt-1">
+          {neutralShades.map((shade) => (
+            <div class="flex-1">
+              <p class="text-[10px] sm:text-xs font-mono text-neutral-500 text-center">{shade.name}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Accent -->
+      <section>
+        <div class="flex items-center gap-4 mb-4">
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold text-neutral-950 lowercase">accent</h2>
+          <div class="flex-1 h-px bg-accent-500"></div>
+        </div>
+        <div class="flex rounded-xl overflow-hidden shadow-sm">
+          {accentShades.map((shade) => (
+            <div
+              class="flex-1 aspect-[1/1.2] sm:aspect-[1/0.8] relative group cursor-pointer transition-all duration-200 hover:flex-[1.5]"
+              style={`background-color: ${shade.value}`}
+            >
+              <div class="absolute bottom-0 left-0 right-0 p-1 sm:p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <p class={`text-[10px] sm:text-xs font-mono ${parseInt(shade.name) >= 600 ? 'text-white/80' : 'text-neutral-800/80'}`}>
+                  {shade.value}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="flex mt-1">
+          {accentShades.map((shade) => (
+            <div class="flex-1">
+              <p class="text-[10px] sm:text-xs font-mono text-neutral-500 text-center">{shade.name}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Tailwind Colour Reference -->
+    <section class="mt-20 p-6 sm:p-8 bg-neutral-950 rounded-2xl">
+      <h2 class="font-heading text-xl font-bold text-white mb-6">Használat Tailwind-ben</h2>
+      <div class="grid sm:grid-cols-3 gap-6 font-mono text-sm">
+        <div>
+          <p class="text-primary-400 mb-2">Primary</p>
+          <code class="text-neutral-300">bg-primary-500</code><br/>
+          <code class="text-neutral-300">text-primary-700</code><br/>
+          <code class="text-neutral-300">border-primary-300</code>
+        </div>
+        <div>
+          <p class="text-neutral-400 mb-2">Neutral</p>
+          <code class="text-neutral-300">bg-neutral-100</code><br/>
+          <code class="text-neutral-300">text-neutral-900</code><br/>
+          <code class="text-neutral-300">border-neutral-200</code>
+        </div>
+        <div>
+          <p class="text-accent-400 mb-2">Accent</p>
+          <code class="text-neutral-300">bg-accent-500</code><br/>
+          <code class="text-neutral-300">text-accent-700</code><br/>
+          <code class="text-neutral-300">border-accent-300</code>
         </div>
       </div>
     </section>
+
+    <!-- ==================== FONTS ==================== -->
+    <h2 class="font-heading text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 uppercase mt-24 mb-16">
+      Fonts
+    </h2>
+
+    <!-- Font Specimen Cards -->
+    <div class="space-y-4 mb-20">
+      {fonts.map((font) => (
+        <div class="flex flex-col sm:flex-row rounded-2xl overflow-hidden border border-neutral-200 shadow-sm">
+          <!-- Dark side with Aa preview -->
+          <div class="bg-neutral-950 sm:w-64 flex items-center gap-4 px-6 py-6 sm:py-8">
+            <span class="text-5xl font-bold text-white" style={`font-family: '${font.name}', sans-serif`}>Aa</span>
+            <span class="text-white/80 text-lg">{font.name}</span>
+          </div>
+          <!-- Light side with specimen -->
+          <div class="flex-1 bg-white px-6 py-5 sm:py-6 flex flex-col justify-center">
+            <p class="text-xl sm:text-2xl text-neutral-900 mb-2" style={`font-family: '${font.name}', sans-serif`}>
+              {font.sample}
+            </p>
+            <div class="flex gap-6">
+              {font.weights.map((w, i) => (
+                <span class={`text-sm ${font.weightHighlight?.[i] ? 'text-primary-500 font-bold' : 'text-neutral-400'}`}>
+                  {w}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Type Scale -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
+
+      <!-- Desktop -->
+      <div>
+        <h3 class="font-heading text-xl font-bold text-neutral-950 mb-6">desktop</h3>
+        <div class="space-y-3">
+          {typeScale.map((t) => (
+            <div class="flex items-center gap-4 bg-white rounded-xl border border-neutral-200 px-4 py-3 shadow-sm overflow-hidden">
+              <span class="text-neutral-400 font-mono text-sm w-10 shrink-0">{t.tag.split(' ')[0]}</span>
+              <span
+                class={`text-neutral-900 truncate ${t.weight} ${t.transform}`}
+                style={`font-size: ${t.desktop}; line-height: 1.2; font-family: var(--font-${t.font})`}
+              >
+                {t.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet -->
+      <div>
+        <h3 class="font-heading text-xl font-bold text-neutral-950 mb-6">mobile / tablet</h3>
+        <div class="space-y-3">
+          {typeScale.map((t) => (
+            <div class="flex items-center gap-4 bg-white rounded-xl border border-neutral-200 px-4 py-3 shadow-sm overflow-hidden">
+              <span class="text-neutral-400 font-mono text-sm w-10 shrink-0">{t.tag.split(' ')[0]}</span>
+              <span
+                class={`text-neutral-900 truncate ${t.weight} ${t.transform}`}
+                style={`font-size: ${t.mobile}; line-height: 1.2; font-family: var(--font-${t.font})`}
+              >
+                {t.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Typography Tailwind Reference -->
+    <section class="p-6 sm:p-8 bg-neutral-950 rounded-2xl">
+      <h2 class="font-heading text-xl font-bold text-white mb-6">Tipográfia Tailwind-ben</h2>
+      <div class="grid sm:grid-cols-2 gap-6 font-mono text-sm">
+        <div>
+          <p class="text-primary-400 mb-2">Heading font (Sora)</p>
+          <code class="text-neutral-300">font-heading</code>
+        </div>
+        <div>
+          <p class="text-primary-400 mb-2">Body font (DM Sans)</p>
+          <code class="text-neutral-300">font-sans</code>
+        </div>
+      </div>
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 font-mono text-sm">
+        <div>
+          <p class="text-neutral-500 mb-1">Display Large</p>
+          <code class="text-neutral-300">text-[4.5rem] / text-[2.25rem]</code>
+        </div>
+        <div>
+          <p class="text-neutral-500 mb-1">Display</p>
+          <code class="text-neutral-300">text-[3.5rem] / text-[1.75rem]</code>
+        </div>
+        <div>
+          <p class="text-neutral-500 mb-1">H1</p>
+          <code class="text-neutral-300">text-[2.5rem] / text-[1.5rem]</code>
+        </div>
+        <div>
+          <p class="text-neutral-500 mb-1">H2</p>
+          <code class="text-neutral-300">text-[1.25rem] uppercase</code>
+        </div>
+        <div>
+          <p class="text-neutral-500 mb-1">Lead</p>
+          <code class="text-neutral-300">text-[1.25rem]</code>
+        </div>
+        <div>
+          <p class="text-neutral-500 mb-1">Body 1 / Body 2</p>
+          <code class="text-neutral-300">text-base / text-sm</code>
+        </div>
+      </div>
+    </section>
+
+  </div>
 </Layout>
